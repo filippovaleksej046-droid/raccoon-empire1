@@ -3,177 +3,271 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raccoon Empire</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>RACCOON EMPIRE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: linear-gradient(160deg,#102d22,#071710);
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  min-height: 100vh;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:#fff;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% 35%,#30254f 0%,#17182e 48%,#090d19 100%);
 }
-h1 { color: #f5c94d; margin-bottom: 5px; }
-.subtitle { color: #b8cbbd; }
-.balance {
-  margin: 25px auto 10px;
-  font-size: 35px;
-  font-weight: bold;
-  color: #ffd75e;
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 100px;position:relative;overflow:hidden}
+.top{text-align:center;padding:8px 0 15px}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#e4d8ff;text-shadow:0 0 18px #9775d8}
+.subtitle{font-size:10px;letter-spacing:4px;color:#a89cbe;margin-top:5px}
+.balance{
+ margin:12px auto 0;padding:14px;border:1px solid #62518c;
+ border-radius:17px;background:linear-gradient(135deg,#242342,#171a30);
+ box-shadow:0 0 25px #7653a322;
 }
-.coin-label { color: #d6c58b; }
-.rico {
-  font-size: 145px;
-  margin: 25px auto;
-  cursor: pointer;
-  user-select: none;
-  transition: transform .08s;
+.balance-label{font-size:11px;color:#bcb1d5;letter-spacing:2px}
+.coins{font-size:32px;font-weight:800;margin-top:5px;color:#f5eaff}
+.coin-icon{color:#e8c879}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{flex:1;background:#171b30;border:1px solid #353653;border-radius:13px;padding:11px;text-align:center}
+.stat small{display:block;color:#a9a5c2;font-size:10px;letter-spacing:1px}
+.stat strong{display:block;font-size:17px;margin-top:5px}
+.arena{
+ position:relative;text-align:center;margin:14px 0 12px;
+ padding:25px 10px 20px;min-height:315px;
+ border:1px solid #4b416e;border-radius:23px;
+ background:linear-gradient(180deg,#29234388,#11182b99);
+ box-shadow:inset 0 0 35px #8e6cc21a;
 }
-.rico:active { transform: scale(.91); }
-.energy-box {
-  background: #244a37;
-  border-radius: 20px;
-  padding: 12px;
-  margin: 15px auto;
-  max-width: 350px;
+.arena:before{
+ content:"";position:absolute;width:220px;height:220px;
+ border-radius:50%;background:#8062ba18;filter:blur(20px);
+ top:60px;left:50%;transform:translateX(-50%);
 }
-.energy-bg {
-  height: 12px;
-  background: #10251b;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 8px;
+.kingdom{font-size:10px;letter-spacing:3px;color:#b4a2d4;position:relative}
+.rico-button{
+ border:0;background:transparent;padding:0;position:relative;
+ width:235px;height:220px;margin:12px auto 0;display:block;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
-.energy-fill {
-  height: 100%;
-  width: 100%;
-  background: #75dc77;
+.rico-button:active{transform:scale(.96)}
+.rico-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px #0009)}
+.eye{transform-box:fill-box;transform-origin:center}
+.rico-button.blink .eye{animation:blink .18s ease-in-out}
+@keyframes blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+.tap-hint{font-size:11px;color:#c1b6d7;letter-spacing:2px;margin-top:3px;position:relative}
+.energy-area{margin-top:12px;text-align:left}
+.energy-head{display:flex;justify-content:space-between;font-size:11px;color:#c6bdd9;margin-bottom:7px}
+.energy-bar{height:10px;background:#090e1b;border:1px solid #41415d;border-radius:20px;overflow:hidden}
+.energy-fill{height:100%;width:100%;background:linear-gradient(90deg,#7563d5,#c09be9);border-radius:20px;transition:width .2s}
+.panel{
+ margin-top:14px;padding:16px;border:1px solid #3c3a5b;border-radius:17px;
+ background:#171b30;
 }
-button {
-  border: 0;
-  border-radius: 14px;
-  padding: 14px 20px;
-  background: #e8b93e;
-  color: #24200e;
-  font-size: 16px;
-  font-weight: bold;
-  margin: 7px;
+.panel h2{font-size:17px;margin:0 0 8px;color:#e9ddff}
+.panel p{font-size:12px;color:#b7b2c9;line-height:1.5}
+.action{
+ width:100%;border:1px solid #8068b5;border-radius:12px;padding:13px;
+ background:linear-gradient(100deg,#51417d,#342e58);font-weight:bold;margin-top:9px
 }
-.panel {
-  background: #193b2b;
-  padding: 16px;
-  border-radius: 16px;
-  margin: 12px auto;
-  max-width: 350px;
+.action:disabled{opacity:.4;cursor:not-allowed}
+.menu{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);
+ padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+ background:#0c1121f5;border-top:1px solid #3d365d;z-index:5;
 }
-.small { color: #b8cbbd; font-size: 14px; }
+.menu button{background:transparent;border:0;color:#9c96b5;font-size:10px;padding:5px 1px}
+.menu button span{display:block;font-size:19px;margin-bottom:5px}
+.menu button.active{color:#e5cfff}
+.hidden{display:none!important}
+.notice{font-size:11px;color:#aaa4bd;text-align:center;margin-top:14px}
+.reward{color:#e7ca83}
 </style>
 </head>
 <body>
+<div class="app">
+ <header class="top">
+  <div class="logo">RACCOON EMPIRE</div>
+  <div class="subtitle">BUILD YOUR OWN EMPIRE</div>
+ </header>
 
-<h1>🦝 RACCOON EMPIRE</h1>
-<div class="subtitle">Империя начинается с тебя!</div>
+ <section class="balance">
+  <div class="balance-label">ТВОЙ БАЛАНС</div>
+  <div class="coins"><span class="coin-icon">◈</span> <span id="coins">0</span></div>
+ </section>
 
-<div class="balance" id="balance">0</div>
-<div class="coin-label">🪙 RICO COIN</div>
+ <div class="stats">
+  <div class="stat"><small>СИЛА НАЖАТИЯ</small><strong id="power">+1</strong></div>
+  <div class="stat"><small>ВСЕГО ЗАРАБОТАНО</small><strong id="total">0</strong></div>
+ </div>
 
-<div class="rico" id="rico">🦝</div>
-<div class="small">Нажимай на Рико и собирай монеты!</div>
-
-<div class="energy-box">
-  ⚡ Энергия: <span id="energy">1000</span> / 1000
-  <div class="energy-bg">
-    <div class="energy-fill" id="energyFill"></div>
+ <section id="home">
+  <div class="arena">
+   <div class="kingdom">ПОВЕЛИТЕЛЬ ИМПЕРИИ</div>
+   <button class="rico-button" id="rico" aria-label="Нажать на Рико">
+    <svg class="rico-svg" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+     <!-- Корона -->
+     <path d="M75 48 L62 12 L96 32 L120 3 L144 32 L178 12 L165 52 Z" fill="#d9b45e" stroke="#ffe5a0" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M76 45 Q120 55 164 45 L160 63 Q120 75 80 63 Z" fill="#9d7137" stroke="#f4d28a" stroke-width="3"/>
+     <circle cx="120" cy="27" r="6" fill="#8d4b8e"/>
+     <circle cx="79" cy="34" r="5" fill="#8d4b8e"/>
+     <circle cx="161" cy="34" r="5" fill="#8d4b8e"/>
+     <!-- Уши -->
+     <path d="M53 88 Q18 28 31 115 Q38 145 70 143 Z" fill="#62677d" stroke="#a9a9bb" stroke-width="4"/>
+     <path d="M43 83 Q32 60 39 113 L59 128 Z" fill="#bd8795"/>
+     <path d="M187 88 Q222 28 209 115 Q202 145 170 143 Z" fill="#62677d" stroke="#a9a9bb" stroke-width="4"/>
+     <path d="M197 83 Q208 60 201 113 L181 128 Z" fill="#bd8795"/>
+     <!-- Голова -->
+     <path d="M120 54 C65 54 43 91 45 143 C47 189 80 211 120 211 C160 211 193 189 195 143 C197 91 175 54 120 54Z" fill="#777d91" stroke="#c3c4d2" stroke-width="4"/>
+     <!-- Маска -->
+     <path d="M51 112 Q82 83 120 108 Q158 83 189 112 Q181 158 145 157 Q120 144 95 157 Q59 158 51 112Z" fill="#272b3c"/>
+     <!-- Белые щёки -->
+     <path d="M58 144 Q78 122 107 151 Q106 184 82 182 Q61 173 58 144Z" fill="#e1dfdc"/>
+     <path d="M182 144 Q162 122 133 151 Q134 184 158 182 Q179 173 182 144Z" fill="#e1dfdc"/>
+     <!-- Глаза -->
+     <ellipse class="eye" cx="87" cy="126" rx="12" ry="15" fill="#f7f1df"/>
+     <ellipse class="eye" cx="153" cy="126" rx="12" ry="15" fill="#f7f1df"/>
+     <ellipse class="eye" cx="89" cy="129" rx="5" ry="9" fill="#222438"/>
+     <ellipse class="eye" cx="151" cy="129" rx="5" ry="9" fill="#222438"/>
+     <circle cx="91" cy="125" r="2.5" fill="white"/>
+     <circle cx="153" cy="125" r="2.5" fill="white"/>
+     <!-- Нос и мордочка -->
+     <path d="M110 158 Q120 148 130 158 Q128 170 120 170 Q112 170 110 158Z" fill="#292638"/>
+     <path d="M120 169 Q112 180 103 176 M120 169 Q128 180 137 176" fill="none" stroke="#555064" stroke-width="3" stroke-linecap="round"/>
+     <!-- Лобная отметина -->
+     <path d="M110 78 Q120 69 130 78" fill="none" stroke="#aeb1c1" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+   </button>
+   <div class="tap-hint">НАЖИМАЙ НА РИКО</div>
+   <div class="energy-area">
+    <div class="energy-head"><span>⚡ ЭНЕРГИЯ</span><span id="energyText">1000 / 1000</span></div>
+    <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+   </div>
   </div>
-</div>
+  <div class="notice">Твоя империя начинается с одного нажатия</div>
+ </section>
 
-<div class="panel">
-  <b>🚀 Улучшение силы</b>
-  <p>Монет за нажатие: <span id="power">1</span></p>
-  <p>Стоимость: <span id="price">100</span> RICO COIN</p>
-  <button id="upgrade">Улучшить</button>
-</div>
+ <section id="upgrade" class="panel hidden">
+  <h2>🚀 ПРОКАЧКА</h2>
+  <p>Увеличивай силу нажатия и зарабатывай больше RICO COIN.</p>
+  <p>Текущая сила: <b id="upgradePower">1</b></p>
+  <p>Стоимость улучшения: <b class="reward" id="upgradePrice">50</b> RICO COIN</p>
+  <button class="action" id="buyUpgrade">УЛУЧШИТЬ СИЛУ</button>
+ </section>
 
-<div class="panel">
-  <b>🏆 Твой прогресс</b>
-  <p>Всего заработано: <span id="total">0</span></p>
-  <p class="small">Скоро здесь появятся задания и рейтинги!</p>
+ <section id="followers" class="panel hidden">
+  <h2>👑 ФОЛЛОВЕРЫ</h2>
+  <p>Здесь будет расти твоя команда последователей.</p>
+  <p>Приглашай друзей и развивай империю вместе с ними.</p>
+  <button class="action" id="shareBtn">ПОДЕЛИТЬСЯ ИГРОЙ</button>
+ </section>
+
+ <section id="invite" class="panel hidden">
+  <h2>🤝 ПРИГЛАСИТЬ ДРУГА</h2>
+  <p>Расскажи друзьям о RACCOON EMPIRE.</p>
+  <p>Реферальные награды подключим на следующем этапе.</p>
+  <button class="action" id="inviteBtn">ПРИГЛАСИТЬ</button>
+ </section>
+
+ <section id="improvements" class="panel hidden">
+  <h2>🏰 УЛУЧШЕНИЯ ИМПЕРИИ</h2>
+  <p>Твоя империя только начинает строиться.</p>
+  <p>В следующих обновлениях здесь появятся здания, помощники и пассивный доход.</p>
+  <button class="action" id="backHome">ВЕРНУТЬСЯ К РИКО</button>
+ </section>
+
+ <nav class="menu">
+  <button class="active" data-page="home"><span>🏠</span>Меню</button>
+  <button data-page="upgrade"><span>⚡</span>Прокачка</button>
+  <button data-page="followers"><span>👥</span>Фолловеры</button>
+  <button data-page="invite"><span>🤝</span>Пригласить</button>
+  <button data-page="improvements"><span>🏰</span>Улучшения</button>
+ </nav>
 </div>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
 
-let balance = Number(localStorage.getItem("ricoBalance")) || 0;
-let energy = Number(localStorage.getItem("ricoEnergy"));
-if (!Number.isFinite(energy)) energy = 1000;
+const KEY="raccoonEmpireSaveV1";
+const defaults={coins:0,total:0,power:1,price:50,energy:1000,lastTime:Date.now()};
+let game;
+try{game={...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")};}
+catch(e){game={...defaults};}
 
-let power = Number(localStorage.getItem("ricoPower")) || 1;
-let price = Number(localStorage.getItem("ricoPrice")) || 100;
-let total = Number(localStorage.getItem("ricoTotal")) || 0;
-
-function save() {
-  localStorage.setItem("ricoBalance", balance);
-  localStorage.setItem("ricoEnergy", energy);
-  localStorage.setItem("ricoPower", power);
-  localStorage.setItem("ricoPrice", price);
-  localStorage.setItem("ricoTotal", total);
+const $=id=>document.getElementById(id);
+function save(){
+ game.lastTime=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(game));}catch(e){}
 }
-
-function update() {
-  document.getElementById("balance").textContent =
-    balance.toLocaleString("ru-RU");
-  document.getElementById("energy").textContent = energy;
-  document.getElementById("power").textContent = power;
-  document.getElementById("price").textContent = price;
-  document.getElementById("total").textContent =
-    total.toLocaleString("ru-RU");
-  document.getElementById("energyFill").style.width =
-    (energy / 1000 * 100) + "%";
+function render(){
+ $("coins").textContent=Math.floor(game.coins).toLocaleString("ru-RU");
+ $("total").textContent=Math.floor(game.total).toLocaleString("ru-RU");
+ $("power").textContent="+"+game.power;
+ $("upgradePower").textContent=game.power;
+ $("upgradePrice").textContent=game.price;
+ $("energyText").textContent=Math.floor(game.energy)+" / 1000";
+ $("energyFill").style.width=(game.energy/1000*100)+"%";
+ $("buyUpgrade").disabled=game.coins<game.price;
 }
+function tap(){
+ if(game.energy<1)return;
+ game.energy=Math.max(0,game.energy-1);
+ game.coins+=game.power;
+ game.total+=game.power;
+ const button=$("rico");
+ button.classList.remove("blink");
+ void button.offsetWidth;
+ button.classList.add("blink");
+ if(navigator.vibrate)navigator.vibrate(12);
+ save();render();
+}
+$("rico").addEventListener("pointerdown",e=>{e.preventDefault();tap();});
 
-document.getElementById("rico").addEventListener("click", () => {
-  if (energy < 1) {
-    tg.showAlert("Рико устал! Подожди восстановления энергии.");
-    return;
-  }
-
-  balance += power;
-  total += power;
-  energy -= 1;
-  save();
-  update();
+$("buyUpgrade").addEventListener("click",()=>{
+ if(game.coins<game.price)return;
+ game.coins-=game.price;
+ game.power++;
+ game.price=Math.ceil(game.price*1.65);
+ save();render();
 });
-
-document.getElementById("upgrade").addEventListener("click", () => {
-  if (balance < price) {
-    tg.showAlert("Пока недостаточно RICO COIN!");
-    return;
-  }
-
-  balance -= price;
-  power += 1;
-  price = Math.ceil(price * 1.6);
-  save();
-  update();
-  tg.HapticFeedback?.notificationOccurred("success");
+function showPage(page){
+ ["home","upgrade","followers","invite","improvements"].forEach(id=>{
+  $(id).classList.toggle("hidden",id!==page);
+ });
+ document.querySelectorAll(".menu button").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.page===page);
+ });
+}
+document.querySelectorAll(".menu button").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
 });
+$("backHome").addEventListener("click",()=>showPage("home"));
 
-setInterval(() => {
-  if (energy < 1000) {
-    energy = Math.min(1000, energy + 1);
-    save();
-    update();
-  }
-}, 3000);
+function share(){
+ const url=location.href;
+ if(tg?.openTelegramLink){
+  tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent("Присоединяйся к RACCOON EMPIRE!"));
+ }else if(navigator.share){
+  navigator.share({title:"RACCOON EMPIRE",url}).catch(()=>{});
+ }else{
+  alert("Ссылка на игру: "+url);
+ }
+}
+$("shareBtn").addEventListener("click",share);
+$("inviteBtn").addEventListener("click",share);
 
-update();
+// Восстановление энергии: 1 единица каждые 3 секунды
+const elapsed=Math.max(0,Math.floor((Date.now()-(game.lastTime||Date.now()))/3000));
+game.energy=Math.min(1000,game.energy+elapsed);
+save();render();
+
+setInterval(()=>{
+ if(game.energy<1000){
+  game.energy=Math.min(1000,game.energy+1);
+  render();save();
+ }
+},3000);
+setInterval(save,15000);
 </script>
-
 </body>
 </html>
